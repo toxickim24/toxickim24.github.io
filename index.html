@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ella Kim Masepequeña Igagamao — WordPress &amp; Business Systems Developer</title>
+  <meta name="description" content="EK Productions — Ella Kim Masepequeña Igagamao. Web developer specialising in WordPress, Webflow, Duda, CRM integrations (HubSpot, GoHighLevel), and workflow automation." />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://toxickim24.github.io/" />
+
+  <!-- OG / Social -->
+  <meta property="og:title" content="Ella Kim Masepequeña Igagamao — WordPress &amp; Business Systems Developer" />
+  <meta property="og:description" content="I build WordPress websites and custom business tools. I can connect your website to your CRM or help your team replace manual tracking with software built around how you work." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://toxickim24.github.io/" />
+  <meta property="og:image" content="https://toxickim24.github.io/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://toxickim24.github.io/images/og-image.jpg" />
+
+  <link rel="icon" type="image/webp" href="/favicon.webp" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body class="bg-navy text-ink antialiased">
+
+  <!-- Skip to content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════════ -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 px-6 lg:px-12">
+    <div class="max-w-6xl mx-auto flex items-center justify-between h-16">
+
+      <!-- Logo
+           ek-logo.png is a light-background lockup. It sits in a white badge so the
+           white background looks intentional on the dark header. Replace with a
+           transparent PNG/SVG and remove the bg-white wrapper when available. -->
+      <a
+        href="/"
+        aria-label="EK Productions — Home"
+        class="inline-flex items-center bg-white rounded-lg px-3 py-1"
+      >
+        <img
+          src="/ek-logo.png"
+          alt="EK Productions"
+          height="38"
+          width="auto"
+          class="h-9 md:h-[38px] w-auto block"
+          onerror="this.closest('a').classList.remove('bg-white','rounded-lg','px-3','py-1');this.outerHTML='<span style=\'font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--color-teal)\'>EK Productions</span>'"
+        />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav aria-label="Primary navigation">
+        <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0">
+          <li><a href="#work" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">Work</a></li>
+          <li><a href="#skills" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">Skills</a></li>
+          <li><a href="#experience" class="nav-link text-sm font-medium text-muted hover:text-ink transition-colors">About</a></li>
+          <li>
+            <a
+              href="#contact"
+              class="nav-link inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-teal text-navy hover:bg-opacity-90 transition-colors"
+            >
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile hamburger -->
+      <button
+        id="hamburger-btn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden p-2 rounded-md text-ink hover:text-teal transition-colors"
+      >
+        <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Mobile menu drawer -->
+    <div
+      id="mobile-menu"
+      role="dialog"
+      aria-label="Navigation menu"
+      hidden
+      class="md:hidden absolute top-16 inset-x-0 bg-surface border-b border-border px-6 py-4"
+    >
+      <nav aria-label="Mobile navigation">
+        <ul class="flex flex-col gap-4 list-none m-0 p-0">
+          <li><a href="#work" class="nav-link block text-base font-medium text-ink hover:text-teal transition-colors py-1">Work</a></li>
+          <li><a href="#skills" class="nav-link block text-base font-medium text-ink hover:text-teal transition-colors py-1">Skills</a></li>
+          <li><a href="#experience" class="nav-link block text-base font-medium text-ink hover:text-teal transition-colors py-1">About</a></li>
+          <li><a href="#contact" class="nav-link block text-base font-medium text-teal py-1">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Reading progress bar (populated by JS) -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═══════════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ───────────────────────────────────────────────────────────
+         HERO
+    ─────────────────────────────────────────────────────────────── -->
+    <section
+      id="hero"
+      class="min-h-screen flex items-center pt-24 pb-16 px-6 lg:px-12"
+      aria-labelledby="hero-heading"
+    >
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Left col: copy -->
+        <div class="flex flex-col gap-6">
+          <p
+            class="text-sm font-medium tracking-widest uppercase text-teal"
+            data-animate="hero"
+          >
+            Ella Kim Masepequeña Igagamao
+          </p>
+
+          <h1
+            id="hero-heading"
+            class="font-display font-extrabold leading-none"
+            style="font-family: var(--font-display);"
+            data-animate="hero"
+          >
+            <span class="block text-ink" style="font-size: clamp(2.2rem, 5vw, 4.5rem);">WordPress &amp; Business Systems Developer</span>
+          </h1>
+
+          <p
+            class="text-base text-muted leading-relaxed max-w-lg"
+            data-animate="hero"
+          >
+            I build WordPress websites and custom business tools. I can connect your website to your CRM or help your team replace manual tracking with software built around how you work.
+          </p>
+
+          <div class="flex flex-wrap gap-4" data-animate="hero">
+            <a
+              id="hero-cta-primary"
+              href="#work"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-teal text-navy font-semibold rounded-md text-sm hover:bg-opacity-90 transition-all"
+            >
+              View Selected Work
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 px-6 py-3 border text-ink font-medium rounded-md text-sm hover:border-teal hover:text-teal transition-all"
+              style="border-color: var(--color-border);"
+            >
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Right col: portrait -->
+        <div class="flex justify-center lg:justify-end" data-animate="hero">
+          <div class="hero-portrait-wrap">
+
+            <!-- Soft teal edge glow (behind portrait).
+                 Wrapped in a clip container so the 130%-wide glow never
+                 escapes the portrait column and causes horizontal overflow. -->
+            <div class="hero-portrait-glow-clip" aria-hidden="true">
+              <div class="hero-portrait-glow"></div>
+            </div>
+
+            <!-- Portrait — cursor halo injected here by JS on fine-pointer devices -->
+            <div id="hero-portrait-halo-area" class="relative rounded-2xl overflow-hidden w-full" style="aspect-ratio:3/4;">
+              <img
+                src="/images/ella-kim-igagamao-hero.webp"
+                alt="Ella Kim Masepequeña Igagamao"
+                width="420"
+                height="560"
+                class="block w-full h-full object-cover object-center"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+
+            <!-- Tech labels (parallax-driven on fine-pointer devices) -->
+            <div class="hero-tech-label hero-tech-label--wp" aria-hidden="true">
+              <span class="hero-tech-dot"></span>
+              WordPress
+            </div>
+            <div class="hero-tech-label hero-tech-label--php" aria-hidden="true">
+              <span class="hero-tech-dot"></span>
+              PHP&nbsp;/&nbsp;Laravel
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────
+         SELECTED WORK
+    ─────────────────────────────────────────────────────────────── -->
+    <section
+      id="work"
+      class="py-24 px-6 lg:px-12"
+      aria-labelledby="work-heading"
+    >
+      <div class="max-w-6xl mx-auto">
+        <p class="text-sm font-medium tracking-widest uppercase text-teal mb-3">Selected Work</p>
+        <h2
+          id="work-heading"
+          class="font-bold mb-16"
+          style="font-family: var(--font-display); font-size: 2rem;"
+        >
+          Projects
+        </h2>
+
+        <!-- ─── Featured project: Migs Nograles ──────────────── -->
+        <div class="mb-20">
+          <p class="text-xs font-medium tracking-widest uppercase mb-5" style="color: var(--color-muted);">Featured Project</p>
+          <article
+            class="project-card grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-0 rounded-2xl overflow-hidden"
+            style="background-color: var(--color-surface);"
+            data-animate="reveal"
+          >
+            <!-- Screenshot — left on desktop -->
+            <div class="overflow-hidden" style="aspect-ratio:16/10; background-color:var(--color-raised); min-height:220px;">
+              <img
+                src="/images/migs-nograles-cover.webp"
+                alt="Screenshot of the Migs Nograles legal information website"
+                loading="lazy"
+                width="960"
+                height="600"
+                class="w-full h-full object-cover"
+                onerror="this.outerHTML='<div class=\'project-img-placeholder\' style=\'height:100%\'>migsnograles.com.ph<br><small style=\'opacity:0.6;display:block;margin-top:4px\'>Cover image pending</small></div>'"
+              />
+            </div>
+            <!-- Info — right on desktop -->
+            <div class="p-8 flex flex-col gap-5 justify-center">
+              <div>
+                <p class="text-xs font-medium tracking-widest uppercase text-teal mb-2">Legal</p>
+                <h3 class="font-bold text-ink mb-3" style="font-size:1.5rem; font-family:var(--font-display);">Migs Nograles</h3>
+                <p class="text-sm text-muted leading-relaxed">
+                  Legal information website for Migs Nograles.
+                </p>
+              </div>
+              <a
+                href="https://migsnograles.com.ph/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline mt-auto"
+              >
+                Visit Website
+                <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- ─── More Projects carousel ────────────────────────── -->
+        <div>
+          <div class="flex items-center justify-between mb-8">
+            <h3 class="font-bold" style="font-family:var(--font-display); font-size:1.25rem; color:var(--color-ink);">More Projects</h3>
+            <div class="flex gap-2" role="group" aria-label="Carousel controls">
+              <button
+                id="carousel-prev"
+                aria-label="Previous projects"
+                disabled
+                class="carousel-btn"
+              >
+                <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+              <button
+                id="carousel-next"
+                aria-label="Next projects"
+                class="carousel-btn"
+              >
+                <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel track — scrolls horizontally with CSS scroll snap.
+               Cards and links remain accessible with JS disabled. -->
+          <div
+            id="carousel-track"
+            class="carousel-track"
+            role="list"
+            aria-label="More projects"
+            tabindex="0"
+          >
+
+            <!-- Card 1: Bayside Pavers -->
+            <article class="carousel-card project-card rounded-xl overflow-hidden" style="background-color:var(--color-surface);" role="listitem">
+              <div class="overflow-hidden" style="aspect-ratio:16/10; background-color:var(--color-raised);">
+                <img
+                  src="/images/bayside-pavers-cover.webp"
+                  alt="Bayside Pavers website project cover with an illustrative poolside patio."
+                  loading="lazy"
+                  width="1586"
+                  height="992"
+                  class="w-full h-full object-cover"
+                  onerror="this.outerHTML='<div class=\'project-img-placeholder\'>baysidepavers.com<br><small style=\'opacity:0.6;display:block;margin-top:4px\'>Cover pending</small></div>'"
+                />
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <div>
+                  <p class="text-xs font-medium tracking-widest uppercase text-teal mb-1.5">Home Services</p>
+                  <h4 class="font-bold text-ink" style="font-family:var(--font-display); font-size:1.1rem;">Bayside Pavers</h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Website for a Bay Area paver installer.</p>
+                </div>
+                <a
+                  href="https://baysidepavers.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline mt-auto"
+                >
+                  Visit Website
+                  <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 2: La Vista RV Park Attractions -->
+            <article class="carousel-card project-card rounded-xl overflow-hidden" style="background-color:var(--color-surface);" role="listitem">
+              <div class="overflow-hidden" style="aspect-ratio:16/10; background-color:var(--color-raised);">
+                <img
+                  src="/images/la-vista-rv-park-cover.webp"
+                  alt="Screenshot of the La Vista RV Park Attractions page"
+                  loading="lazy"
+                  width="1280"
+                  height="800"
+                  class="w-full h-full object-cover"
+                  onerror="this.outerHTML='<div class=\'project-img-placeholder\'>lavistarvpark.com<br><small style=\'opacity:0.6;display:block;margin-top:4px\'>Cover pending</small></div>'"
+                />
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <div>
+                  <p class="text-xs font-medium tracking-widest uppercase text-teal mb-1.5">Hospitality</p>
+                  <h4 class="font-bold text-ink" style="font-family:var(--font-display); font-size:1.1rem;">La Vista RV Park Attractions</h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Attractions page for La Vista RV Park.</p>
+                </div>
+                <a
+                  href="https://lavistarvpark.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline mt-auto"
+                >
+                  Visit Website
+                  <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 3: NICLD Law -->
+            <article class="carousel-card project-card rounded-xl overflow-hidden" style="background-color:var(--color-surface);" role="listitem">
+              <div class="overflow-hidden" style="aspect-ratio:16/10; background-color:var(--color-raised);">
+                <img
+                  src="/images/nicld-law-cover.webp"
+                  alt="Screenshot of the NICLD Law website"
+                  loading="lazy"
+                  width="960"
+                  height="600"
+                  class="w-full h-full object-cover"
+                  onerror="this.outerHTML='<div class=\'project-img-placeholder\'>nicldlaw.com<br><small style=\'opacity:0.6;display:block;margin-top:4px\'>Cover pending</small></div>'"
+                />
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <div>
+                  <p class="text-xs font-medium tracking-widest uppercase text-teal mb-1.5">Law Firm</p>
+                  <h4 class="font-bold text-ink" style="font-family:var(--font-display); font-size:1.1rem;">NICLD Law</h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Professional website for NICLD Law.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="stack-tag">HubSpot</span>
+                </div>
+                <a
+                  href="https://nicldlaw.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline mt-auto"
+                >
+                  Visit Website
+                  <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 4: Ideal Ignite -->
+            <article class="carousel-card project-card rounded-xl overflow-hidden" style="background-color:var(--color-surface);" role="listitem">
+              <div class="overflow-hidden" style="aspect-ratio:16/10; background-color:var(--color-raised);">
+                <img
+                  src="/images/ideal-ignite-cover.webp"
+                  alt="Screenshot of the Ideal Ignite website"
+                  loading="lazy"
+                  width="960"
+                  height="600"
+                  class="w-full h-full object-cover"
+                  onerror="this.outerHTML='<div class=\'project-img-placeholder\'>idealignite.com<br><small style=\'opacity:0.6;display:block;margin-top:4px\'>Cover pending</small></div>'"
+                />
+              </div>
+              <div class="p-5 flex flex-col gap-3">
+                <div>
+                  <p class="text-xs font-medium tracking-widest uppercase text-teal mb-1.5">Business Platform</p>
+                  <h4 class="font-bold text-ink" style="font-family:var(--font-display); font-size:1.1rem;">Ideal Ignite</h4>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">Website revamp for Ideal Ignite, a business platform supporting courses and client engagement.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="stack-tag">WordPress</span>
+                  <span class="stack-tag">Elementor</span>
+                  <span class="stack-tag">HubSpot</span>
+                </div>
+                <a
+                  href="https://idealignite.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link inline-flex items-center gap-1.5 text-sm font-medium text-teal hover:underline mt-auto"
+                >
+                  Visit Website
+                  <i data-lucide="external-link" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+          </div><!-- /carousel-track -->
+        </div><!-- /More Projects -->
+
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────
+         CAPABILITIES / SKILLS
+    ─────────────────────────────────────────────────────────────── -->
+    <section
+      id="skills"
+      class="py-24 px-6 lg:px-12"
+      style="background-color: var(--color-surface);"
+      aria-labelledby="skills-heading"
+    >
+      <div class="max-w-6xl mx-auto">
+        <p class="text-sm font-medium tracking-widest uppercase text-teal mb-3">Capabilities</p>
+        <h2
+          id="skills-heading"
+          class="font-bold mb-16"
+          style="font-family: var(--font-display); font-size: 2rem;"
+        >
+          What I Deliver
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1: Web Platforms -->
+          <div
+            class="p-6 rounded-xl flex flex-col gap-4"
+            style="background-color: var(--color-raised);"
+            data-animate="reveal"
+          >
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(0,194,209,0.1);">
+              <i data-lucide="globe" class="w-5 h-5" style="color: var(--color-teal);" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-semibold text-ink" style="font-family: var(--font-display); font-size: 1.1rem;">Web Platforms</h3>
+            <ul class="flex flex-col gap-2 list-none m-0 p-0">
+              <li class="text-sm text-muted">WordPress (custom themes, plugins, WooCommerce)</li>
+              <li class="text-sm text-muted">Webflow</li>
+              <li class="text-sm text-muted">Duda</li>
+            </ul>
+          </div>
+
+          <!-- Card 2: Development -->
+          <div
+            class="p-6 rounded-xl flex flex-col gap-4"
+            style="background-color: var(--color-raised);"
+            data-animate="reveal"
+          >
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(0,194,209,0.1);">
+              <i data-lucide="code-2" class="w-5 h-5" style="color: var(--color-teal);" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-semibold text-ink" style="font-family: var(--font-display); font-size: 1.1rem;">Development</h3>
+            <ul class="flex flex-col gap-2 list-none m-0 p-0">
+              <li class="text-sm text-muted">PHP / Laravel</li>
+              <li class="text-sm text-muted">HTML · CSS · JavaScript</li>
+              <li class="text-sm text-muted">Figma to production</li>
+            </ul>
+          </div>
+
+          <!-- Card 3: CRM & Integrations -->
+          <div
+            class="p-6 rounded-xl flex flex-col gap-4"
+            style="background-color: var(--color-raised);"
+            data-animate="reveal"
+          >
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(0,194,209,0.1);">
+              <i data-lucide="zap" class="w-5 h-5" style="color: var(--color-teal);" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-semibold text-ink" style="font-family: var(--font-display); font-size: 1.1rem;">CRM &amp; Integrations</h3>
+            <ul class="flex flex-col gap-2 list-none m-0 p-0">
+              <li class="text-sm text-muted">HubSpot</li>
+              <li class="text-sm text-muted">GoHighLevel (GHL)</li>
+              <li class="text-sm text-muted">CRM-connected workflows</li>
+            </ul>
+          </div>
+
+          <!-- Card 4: Automation -->
+          <div
+            class="p-6 rounded-xl flex flex-col gap-4"
+            style="background-color: var(--color-raised);"
+            data-animate="reveal"
+          >
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(0,194,209,0.1);">
+              <i data-lucide="git-branch" class="w-5 h-5" style="color: var(--color-teal);" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-semibold text-ink" style="font-family: var(--font-display); font-size: 1.1rem;">Automation</h3>
+            <ul class="flex flex-col gap-2 list-none m-0 p-0">
+              <li class="text-sm text-muted">GoHighLevel course funnels</li>
+              <li class="text-sm text-muted">Workflow design &amp; build</li>
+              <li class="text-sm text-muted">Operational automations</li>
+            </ul>
+          </div>
+
+          <!-- Card 5: AI-Assisted Dev -->
+          <div
+            class="p-6 rounded-xl flex flex-col gap-4"
+            style="background-color: var(--color-raised);"
+            data-animate="reveal"
+          >
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(0,194,209,0.1);">
+              <i data-lucide="cpu" class="w-5 h-5" style="color: var(--color-teal);" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-semibold text-ink" style="font-family: var(--font-display); font-size: 1.1rem;">AI-Assisted Dev</h3>
+            <ul class="flex flex-col gap-2 list-none m-0 p-0">
+              <li class="text-sm text-muted">Figma + Claude workflow</li>
+              <li class="text-sm text-muted">Codex / AI dev tools</li>
+              <li class="text-sm text-muted">SEO tooling (custom-built)</li>
+            </ul>
+          </div>
+
+          <!-- Card 6: Hosting & Infrastructure -->
+          <div
+            class="p-6 rounded-xl flex flex-col gap-4"
+            style="background-color: var(--color-raised);"
+            data-animate="reveal"
+          >
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(0,194,209,0.1);">
+              <i data-lucide="server" class="w-5 h-5" style="color: var(--color-teal);" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-semibold text-ink" style="font-family: var(--font-display); font-size: 1.1rem;">Hosting &amp; Infrastructure</h3>
+            <ul class="flex flex-col gap-2 list-none m-0 p-0">
+              <li class="text-sm text-muted">VPS setup &amp; management</li>
+              <li class="text-sm text-muted">Site maintenance &amp; security</li>
+              <li class="text-sm text-muted">Performance &amp; troubleshooting</li>
+            </ul>
+          </div>
+
+          <!-- Card 7: Custom Business Systems -->
+          <div
+            class="p-6 rounded-xl flex flex-col gap-4 sm:col-span-2 lg:col-span-3"
+            style="background-color: var(--color-raised);"
+            data-animate="reveal"
+          >
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: rgba(0,194,209,0.1);">
+              <i data-lucide="database" class="w-5 h-5" style="color: var(--color-teal);" aria-hidden="true"></i>
+            </div>
+            <h3 class="font-semibold text-ink" style="font-family: var(--font-display); font-size: 1.1rem;">Custom Business Systems</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              I build web-based tools that help teams manage day-to-day operations. Depending on your needs, we can scope a daily time tracker, a project and task management tool, an inventory system, a payroll workflow, a point-of-sale (POS) system, or a reporting dashboard.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────
+         ABOUT & EXPERIENCE
+    ─────────────────────────────────────────────────────────────── -->
+    <section
+      id="experience"
+      class="py-24 px-6 lg:px-12"
+      aria-labelledby="experience-heading"
+    >
+      <div class="max-w-6xl mx-auto">
+        <p class="text-sm font-medium tracking-widest uppercase text-teal mb-3">Background</p>
+        <h2
+          id="experience-heading"
+          class="font-bold mb-16"
+          style="font-family: var(--font-display); font-size: 2rem;"
+        >
+          About &amp; Experience
+        </h2>
+
+        <!-- About: portrait + bio -->
+        <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 mb-20 items-start">
+          <div class="flex-shrink-0">
+            <img
+              src="/images/ella-kim-igagamao.webp"
+              alt="Ella Kim Masepequeña Igagamao."
+              width="280"
+              height="405"
+              class="rounded-xl w-full max-w-[280px] object-cover object-top"
+              loading="lazy"
+            />
+          </div>
+          <div class="flex flex-col gap-4 pt-1">
+            <p class="text-muted leading-relaxed">
+              I'm Ella Kim Masepequeña Igagamao, a developer who works with WordPress and PHP/Laravel. My work includes turning Figma designs into websites, maintaining client sites, and building internal tools that help teams manage day-to-day operations.
+            </p>
+          </div>
+        </div>
+
+        <!-- Experience timeline -->
+        <div class="flex flex-col gap-10" data-animate="reveal">
+
+          <!-- Role 1: Web Design Davao (current, start date pending) -->
+          <div class="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10">
+            <div class="pt-1">
+              <p class="text-xs font-medium tracking-widest uppercase text-teal">Present</p>
+            </div>
+            <div class="border-l pl-6" style="border-color: var(--color-border);">
+              <p class="text-sm font-semibold text-ink mb-0.5" style="font-family: var(--font-display);">Web Developer</p>
+              <p class="text-sm text-muted mb-4">Web Design Davao</p>
+              <ul class="flex flex-col gap-2 list-none m-0 p-0">
+                <li class="text-sm text-muted">Turn Figma mockups into WordPress websites and develop WooCommerce features.</li>
+                <li class="text-sm text-muted">Maintain client websites and handle security updates and troubleshooting.</li>
+                <li class="text-sm text-muted">Contribute to the development of an SEO analyzer.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2: Back Office AS -->
+          <div class="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10">
+            <div class="pt-1">
+              <p class="text-xs font-medium tracking-widest uppercase text-teal">Apr 2022 – Apr 2024</p>
+            </div>
+            <div class="border-l pl-6" style="border-color: var(--color-border);">
+              <p class="text-sm font-semibold text-ink mb-0.5" style="font-family: var(--font-display);">WordPress Developer</p>
+              <p class="text-sm text-muted mb-4">Back Office AS</p>
+              <ul class="flex flex-col gap-2 list-none m-0 p-0">
+                <li class="text-sm text-muted">Built WordPress websites from Figma mockups for Norwegian clients.</li>
+                <li class="text-sm text-muted">Diagnosed and fixed website issues and reviewed WooCommerce product setups.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 3: The Launchpad Inc. -->
+          <div class="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10">
+            <div class="pt-1">
+              <p class="text-xs font-medium tracking-widest uppercase text-teal">Jan 2020 – Jan 2022</p>
+            </div>
+            <div class="border-l pl-6" style="border-color: var(--color-border);">
+              <p class="text-sm font-semibold text-ink mb-0.5" style="font-family: var(--font-display);">PHP (Laravel) Web Developer</p>
+              <p class="text-sm text-muted mb-4">The Launchpad Inc.</p>
+              <ul class="flex flex-col gap-2 list-none m-0 p-0">
+                <li class="text-sm text-muted">Developed internal company systems using PHP and Laravel.</li>
+                <li class="text-sm text-muted">Built and maintained the company's WordPress website.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────
+         HOW I WORK
+    ─────────────────────────────────────────────────────────────── -->
+    <section
+      id="how-i-work"
+      class="py-24 px-6 lg:px-12"
+      style="background-color: var(--color-surface);"
+      aria-labelledby="how-i-work-heading"
+    >
+      <div class="max-w-6xl mx-auto">
+        <p class="text-sm font-medium tracking-widest uppercase text-teal mb-3">Process</p>
+        <h2
+          id="how-i-work-heading"
+          class="font-bold mb-16"
+          style="font-family: var(--font-display); font-size: 2rem;"
+        >
+          How I Work
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Step 1 -->
+          <div class="flex flex-col gap-4 p-6 rounded-xl" style="background-color: var(--color-raised);" data-animate="reveal">
+            <p class="text-xs font-medium tracking-widest uppercase text-muted">Step 01</p>
+            <div>
+              <p class="font-semibold text-ink mb-2" style="font-family: var(--font-display); font-size: 1.05rem;">Project kickoff</p>
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-teal text-navy">30% upfront</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              We agree on the scope, deliverables, and timeline. A 30% down payment starts the project.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col gap-4 p-6 rounded-xl" style="background-color: var(--color-raised);" data-animate="reveal">
+            <p class="text-xs font-medium tracking-widest uppercase text-muted">Step 02</p>
+            <div>
+              <p class="font-semibold text-ink mb-2" style="font-family: var(--font-display); font-size: 1.05rem;">Figma mockup</p>
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full" style="background-color: var(--color-navy); color: var(--color-muted); border: 1px solid var(--color-border);">1–3 days</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              I prepare the first Figma mockup for your review and approval, typically within 1–3 days after receiving the project materials.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col gap-4 p-6 rounded-xl" style="background-color: var(--color-raised);" data-animate="reveal">
+            <p class="text-xs font-medium tracking-widest uppercase text-muted">Step 03</p>
+            <div>
+              <p class="font-semibold text-ink mb-2" style="font-family: var(--font-display); font-size: 1.05rem;">Build and review</p>
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-teal text-navy">30% milestone</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Once the project reaches the agreed 80% milestone, I share a working preview for your review. The next 30% payment is due at this stage.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex flex-col gap-4 p-6 rounded-xl" style="background-color: var(--color-raised);" data-animate="reveal">
+            <p class="text-xs font-medium tracking-widest uppercase text-muted">Step 04</p>
+            <div>
+              <p class="font-semibold text-ink mb-2" style="font-family: var(--font-display); font-size: 1.05rem;">Final approval and handover</p>
+              <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-teal text-navy">40% final</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Once the agreed scope is 100% complete and you approve the final delivery, the remaining 40% is due. I then complete the handover.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────────────────────────────────────
+         CONTACT
+    ─────────────────────────────────────────────────────────────── -->
+    <section
+      id="contact"
+      class="py-24 px-6 lg:px-12"
+      aria-labelledby="contact-heading"
+    >
+      <div class="max-w-6xl mx-auto">
+        <p class="text-sm font-medium tracking-widest uppercase text-teal mb-3">Contact</p>
+        <h2
+          id="contact-heading"
+          class="font-bold mb-6"
+          style="font-family: var(--font-display); font-size: 2rem;"
+        >
+          Get in Touch
+        </h2>
+
+        <p class="text-muted leading-relaxed max-w-lg mb-10">
+          Have a website or workflow project in mind? Get in touch.
+        </p>
+
+        <ul class="flex flex-wrap gap-4 list-none m-0 p-0">
+          <li>
+            <a
+              href="mailto:kimigagamao@gmail.com"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-medium bg-teal text-navy hover:opacity-90 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+            >
+              <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+              kimigagamao@gmail.com
+            </a>
+          </li>
+          <li>
+            <a
+              href="tel:+639282647165"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-medium border hover:border-teal hover:text-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+              style="border-color: var(--color-border); color: var(--color-ink);"
+            >
+              <i data-lucide="phone" class="w-4 h-4" aria-hidden="true"></i>
+              +63 928 264 7165
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.facebook.com/crushkim24/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-medium border hover:border-teal hover:text-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+              style="border-color: var(--color-border); color: var(--color-ink);"
+            >
+              <i data-lucide="facebook" class="w-4 h-4" aria-hidden="true"></i>
+              Facebook
+            </a>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════════ -->
+  <footer class="py-8 px-6 lg:px-12 border-t" style="border-color: var(--color-border);">
+    <div class="max-w-6xl mx-auto text-center">
+      <p class="text-sm" style="color: var(--color-muted);">
+        &copy; <span id="footer-year">2025</span> EK Productions &middot; Ella Kim Masepequeña Igagamao
+      </p>
+    </div>
+  </footer>
+
+  <!-- Main script -->
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>

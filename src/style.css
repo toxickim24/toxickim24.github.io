@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-navy: #0A1628;
+  --color-surface: #0F1D35;
+  --color-raised: #182C48;
+  --color-teal: #00C2D1;
+  --color-ink: #EEF2F7;
+  --color-muted: #7A9AB5;
+  --color-danger: #EF4444;
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Font sizes */
+  --text-hero: 4rem;
+  --text-hero--line-height: 1.1;
+  --text-hero-lg: 6rem;
+  --text-hero-lg--line-height: 1.0;
+  --text-section: 2rem;
+  --text-section--line-height: 1.25;
+  --text-card: 1.25rem;
+  --text-card--line-height: 1.4;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Spacing scale (4px base) */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-10: 40px;
+  --spacing-16: 64px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-body);
+  background-color: var(--color-navy);
+  color: var(--color-ink);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-navy);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-teal);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-teal) 80%, white);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-teal);
+  color: var(--color-navy);
+  padding: 8px 16px;
+  text-decoration: none;
+  font-weight: 700;
+  z-index: 9999;
+  border-radius: 0 0 var(--radius-md) 0;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* Stack technology badge */
+.stack-tag {
+  display: inline-block;
+  background-color: var(--color-raised);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  line-height: 1.5;
+}
+
+/* Header scroll state */
+header {
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+header.scrolled {
+  background-color: rgba(10, 22, 40, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--color-border);
+}
+
+/* Mobile nav drawer */
+#mobile-menu {
+  transition: transform 0.3s cubic-bezier(0.25, 0, 0, 1), opacity 0.3s ease;
+}
+#mobile-menu[hidden] {
+  display: none;
+}
+
+/* Active nav link */
+.nav-link.active {
+  color: var(--color-teal);
+}
+
+/* Project card image placeholder */
+.project-img-placeholder {
+  width: 100%;
+  aspect-ratio: 16/10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-raised);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-align: center;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 24px;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero portrait */
+.hero-portrait-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Clips the decorative glow to the portrait column.
+   Siblings (.hero-tech-label, #hero-portrait-halo-area) live outside
+   this container so they are unaffected by the overflow: hidden. */
+.hero-portrait-glow-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-portrait-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 130%;
+  height: 130%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 194, 209, 0.18) 0%, transparent 65%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#hero-portrait-halo-area {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tech-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  background-color: rgba(24, 44, 72, 0.9);
+  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.15s ease;
+}
+
+.hero-tech-label--wp {
+  left: -0.75rem;
+  top: 28%;
+}
+
+.hero-tech-label--php {
+  right: -0.75rem;
+  bottom: 25%;
+}
+
+.hero-tech-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-teal);
+  flex-shrink: 0;
+}
+
+.hero-cursor-halo {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 194, 209, 0.55);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+#hero-cta-primary svg {
+  transition: transform 0.25s cubic-bezier(0.25, 0, 0, 1);
+}
+
+#hero-cta-primary:hover svg,
+#hero-cta-primary:focus-visible svg {
+  transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tech-label {
+    transition: none;
+    will-change: auto;
+  }
+  .hero-cursor-halo {
+    display: none;
+  }
+  #hero-cta-primary svg {
+    transition: none;
+  }
+}
+
+/* Carousel */
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  outline: none;
+  /* Ensure the track doesn't overflow the section padding */
+  margin-inline: calc(-0.5rem);
+  padding-inline: 0.5rem;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-track:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.carousel-card {
+  scroll-snap-align: start;
+  /* 2 cards per view on sm+, with gap accounted for */
+  flex: 0 0 calc(50% - 0.75rem);
+  min-width: 0;
+}
+
+/* 1 card per view on mobile, slight peek to signal scroll */
+@media (max-width: 639px) {
+  .carousel-card {
+    flex: 0 0 calc(85% - 0.75rem);
+  }
+}
+
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-raised);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+  flex-shrink: 0;
+}
+.carousel-btn:hover:not(:disabled) {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+.carousel-btn:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Reading progress bar */
+#reading-progress {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: var(--color-teal);
+  z-index: 49;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+/* Project card — image zoom on hover / focus-within */
+.project-card img {
+  transition: transform 0.5s cubic-bezier(0.25, 0, 0, 1);
+}
+.project-card:hover img,
+.project-card:focus-within img {
+  transform: scale(1.045);
+}
+
+/* Project card — Visit Website arrow nudge on hover / focus-within */
+.project-card a[target="_blank"] svg {
+  transition: transform 0.25s cubic-bezier(0.25, 0, 0, 1);
+}
+.project-card:hover a[target="_blank"] svg,
+.project-card:focus-within a[target="_blank"] svg {
+  transform: translateX(3px);
+}
+
+/* Capability cards — lift on hover */
+#skills [data-animate="reveal"] {
+  transition: transform 0.25s cubic-bezier(0.25, 0, 0, 1), box-shadow 0.25s ease;
+}
+#skills [data-animate="reveal"]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Capability card icon — spring pop on hover */
+#skills [data-animate="reveal"] .w-10 {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#skills [data-animate="reveal"]:hover .w-10 {
+  transform: scale(1.18) rotate(-4deg);
+}
+
+
+/* Reduced motion — disable all new interaction animations */
+@media (prefers-reduced-motion: reduce) {
+  #reading-progress {
+    transition: none;
+  }
+  .project-card img,
+  .project-card a[target="_blank"] svg {
+    transition: none;
+  }
+  #skills [data-animate="reveal"],
+  #skills [data-animate="reveal"] .w-10 {
+    transition: none;
+  }
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+  .carousel-btn {
+    transition: none;
+  }
+}
